@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+@import './variables.css';
+@import './markdown.css';
+@import './transitions.css';
+
+/*
+ * 注意：Tailwind CSS v4 的 Preflight 已包含完整的 CSS 重置
+ * (box-sizing: border-box, margin: 0 等)
+ * 自定义全局样式必须放在 @layer base 内，否则会覆盖 Tailwind 工具类
+ */
+@layer base {
+  html,
+  body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+      'Noto Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--color-text-primary);
+  }
+
+  #app {
+    height: 100%;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c0c4cc;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #909399;
+  }
+}
+
+/* Tailwind 自定义主题 */
+@theme {
+  --color-primary: #3b8bf7;
+  --color-primary-light: #e8f4ff;
+  --color-danger: #f56c6c;
+}
